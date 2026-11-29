@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TRAIN - Indian Railway Information</title>
+
+<meta name="description" content="TRAIN provides Indian railway train enquiry, live running status, PNR status, train schedules and station information.">
+
+<meta name="keywords" content="Indian train, live train status, PNR status, train schedule, railway information">
+
+<meta name="author" content="Teja">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #17243a;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #ffbd45;
+}
+
+.hero {
+    background: linear-gradient(120deg,#103b70,#0879bd);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 17px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.search-box button {
+    background: #ffb52e;
+    color: #17243a;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 25px;
+    font-weight: bold;
+}
+
+.section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #123b68;
+}
+
+.card p {
+    color: #667085;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.card button {
+    background: #1265a5;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.card button:hover {
+    background: #0b3e70;
+}
+
+.info {
+    background: white;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 20px;
+}
+
+.info h2 {
+    margin-bottom: 15px;
+}
+
+.info p {
+    color: #667085;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: auto;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+footer .developer {
+    color: #ffbd45;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.notice {
+    text-align: center;
+    color: #526174;
+    font-size: 13px;
+    padding: 15px;
+}
+
+@media(max-width:600px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        padding: 15px;
+    }
+
+    .section {
+        padding: 40px 5%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🚆 TRAIN</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<section class="hero" id="home">
+
+    <h1>Indian Railway Information</h1>
+
+    <p>
+        Your Journey Starts Here.
+        Find Train Information Easily.
+    </p>
+
+    <div class="search-box">
+
+        <input
+        type="text"
+        id="trainSearch"
+        placeholder="Enter Train Name or Number">
+
+        <button onclick="searchTrain()">
+            Search Train
+        </button>
+
+    </div>
+
+</section>
+
+
+<section class="section" id="services">
+
+    <h2 class="section-title">
+        Railway Services
+    </h2>
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <div class="icon">🚆</div>
+
+            <h3>Live Train Status</h3>
+
+            <p>
+                Check current train running information.
+            </p>
+
+            <button onclick="openService('live')">
+                Check Status
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🎫</div>
+
+            <h3>PNR Status</h3>
+
+            <p>
+                Check your railway ticket reservation status.
+            </p>
+
+            <button onclick="openService('pnr')">
+                Check PNR
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🕒</div>
+
+            <h3>Train Schedule</h3>
+
+            <p>
+                Explore train routes and timetable information.
+            </p>
+
+            <button onclick="openService('schedule')">
+                View Schedule
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🚉</div>
+
+            <h3>Live Station</h3>
+
+            <p>
+                Check trains arriving and departing at stations.
+            </p>
+
+            <button onclick="openService('station')">
+                Check Station
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">💺</div>
+
+            <h3>Seat Availability</h3>
+
+            <p>
+                Find railway reservation availability.
+            </p>
+
+            <button onclick="openService('seat')">
+                Check Seats
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">📍</div>
+
+            <h3>Trains Between Stations</h3>
+
+            <p>
+                Find trains between your source and destination.
+            </p>
+
+            <button onclick="openService('between')">
+                Find Trains
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🚃</div>
+
+            <h3>Coach Position</h3>
+
+            <p>
+                Find the coach order of your train.
+            </p>
+
+            <button onclick="openService('coach')">
+                Check Coach
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">📢</div>
+
+            <h3>Cancelled Trains</h3>
+
+            <p>
+                Check railway cancellation information.
+            </p>
+
+            <button onclick="openService('cancelled')">
+                Check Updates
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<section class="info" id="about">
+
+    <h2>About TRAIN</h2>
+
+    <p>
+        TRAIN is an independent railway information
+        website concept designed to help passengers
+        access useful Indian railway enquiry services
+        in one place.
+        Our goal is to make railway information
+        simple and accessible to everyone.
+    </p>
+
+</section>
+
+
+<div class="notice">
+
+    TRAIN is an independent website.
+    It is not an official Indian Railways or IRCTC website.
+    Please verify important journey information
+    with official railway sources.
+
+</div>
+
+
+<footer id="contact">
+
+    <p>🚆 TRAIN</p>
+
+    <p>
+        Your Journey Starts Here.
+    </p>
+
+    <p>
+        © 2026 TRAIN. All Rights Reserved.
+    </p>
+
+    <p class="developer">
+        Created & Developed by Teja ❤️
+    </p>
+
+</footer>
+
+
+<script>
+
+const railwayLinks = {
+
+    live:
+    "https://enquiry.indianrail.gov.in/ntes/",
+
+    pnr:
+    "https://www.indianrail.gov.in/enquiry/PNR/PnrEnquiry.html?locale=en",
+
+    schedule:
+    "https://enquiry.indianrail.gov.in/ntes/",
+
+    station:
+    "https://enquiry.indianrail.gov.in/ntes/",
+
+    seat:
+    "https://www.irctc.co.in/",
+
+    between:
+    "https://enquiry.indianrail.gov.in/ntes/",
+
+    coach:
+    "https://enquiry.indianrail.gov.in/ntes/",
+
+    cancelled:
+    "https://enquiry.indianrail.gov.in/ntes/"
+
+};
+
+
+function openService(service) {
+
+    const url = railwayLinks[service];
+
+    if(url) {
+        window.open(url, "_blank");
+    }
+
+}
+
+
+function searchTrain() {
+
+    const train =
+    document.getElementById("trainSearch").value.trim();
+
+    if(train === "") {
+
+        alert("Please enter Train Name or Number.");
+
+        return;
+
+    }
+
+    window.open(
+        "https://enquiry.indianrail.gov.in/ntes/",
+        "_blank"
+    );
+
+}
+
+
+document.getElementById("trainSearch")
+.addEventListener("keypress", function(event) {
+
+    if(event.key === "Enter") {
+
+        searchTrain();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
